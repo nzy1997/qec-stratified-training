@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qec-stratified-training"
+version = "1.0.0"
+description = "Stratified training distributions, HiGHS ILP conflict cleaning, and 3D-CNN neural decoders for low-noise QEC."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Zhong-Yi Ni"},
+  {name = "Jin-Guo Liu", email = "jinguoliu@hkust-gz.edu.cn"},
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "stim>=1.13",
+  "pymatching>=2.1",
+  "ldpc>=2.2",
+  "highspy>=1.10",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.1"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[project.scripts]
+qec-stratified-training = "qec_stratified_training.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qec_stratified_training = ["configs/quotas/*.json"]

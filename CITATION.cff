@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "qec-stratified-training: Stratified Training Distributions and Sample Selection for Low-Noise Neural Quantum Error-Correction Decoders"
+message: "If you use this codebase, models, or accompanying datasets, please cite our paper."
+type: software
+authors:
+  - family-names: Ni
+    given-names: Zhong-Yi
+    affiliation: "The Hong Kong University of Science and Technology (Guangzhou); QudeLeap Co., Ltd."
+  - family-names: Liu
+    given-names: Jin-Guo
+    email: jinguoliu@hkust-gz.edu.cn
+    affiliation: "The Hong Kong University of Science and Technology (Guangzhou)"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-17"
+repository-code: "https://github.com/nzy1997/qec-stratified-training"
+url: "https://bench.qudeleap.com"
+keywords:
+  - quantum error correction
+  - neural decoding
+  - stratified sampling
+  - RegMix
+  - integer linear programming
