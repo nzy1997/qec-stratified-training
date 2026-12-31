@@ -4,13 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qec-stratified-training"
-version = "1.0.0"
-description = "Stratified training distributions, HiGHS ILP conflict cleaning, and 3D-CNN neural decoders for low-noise QEC."
+version = "1.1.0"
+description = "Fault-count and posterior-preserving syndrome stratification, coverage LP verification, HiGHS ILP conflict cleaning, and 3D-CNN neural decoders for low-noise QEC."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 authors = [
   {name = "Zhong-Yi Ni"},
+  {name = "Jia-Han Chen"},
+  {name = "Xin Wang"},
   {name = "Jin-Guo Liu", email = "jinguoliu@hkust-gz.edu.cn"},
 ]
 dependencies = [

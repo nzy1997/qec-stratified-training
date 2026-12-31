@@ -13,6 +13,7 @@ import pytest
 from qec_stratified_training import (
     SCENES,
     FixedKDemSampler,
+    TStratifiedDemSampler,
     design_candidates,
     evaluate_mwpm,
     generate_ilp_cleaned_shard,
@@ -132,6 +133,27 @@ def test_ilp_cleaner_and_cli_roundtrip(tmp_path: Path) -> None:
     assert verify_manifest(out_dir)["ok"]
     shard = load_shard(out_dir / "shards/train_0000.npz", unpack=True, num_detectors=120)
     assert shard["x"].shape == (128, 120)
+
+
+def test_pss_exact_disjoint_mask_sampler() -> None:
+    layout = load_scene_layout("surface_d5_p001")
+    sampler = TStratifiedDemSampler(layout.dem, target_kbar=8.36, natural_frac=0.05)
+    assert len(sampler.masks) == 9
+    assert sorted(len(m.detectors) for m in sampler.masks) == [13, 13, 13, 13, 13, 13, 14, 14, 14]
+    # Verify disjoint incident mechanism sets within every mask
+    for plan in sampler.masks:
+        flat = [m for grp in plan.groups for m in grp]
+        assert len(flat) == len(set(flat))
+    # Verify exact forced T_A(s) == t on conditional draws
+    dets, obs, k_counts = sampler.sample_mask_t(mask_idx=0, t=4, n=64, seed=7)
+    assert dets.shape == (64, layout.num_detectors)
+    assert obs.shape == (64,) and k_counts.shape == (64,)
+    assert np.all(dets[:, sampler.masks[0].detectors].sum(axis=1) == 4)
+    assert np.all(k_counts >= 4)
+    # Verify shuffled block output
+    det_packed, y_blk, k_blk = sampler.sample_block(n_shots=256, seed=11, workers=1, pack_bits=True)
+    assert det_packed.shape == (256, layout.packed_bytes)
+    assert y_blk.shape == (256,) and k_blk.shape == (256,)
 
 
 def test_mirrorq_validator_smoke(tmp_path: Path) -> None:

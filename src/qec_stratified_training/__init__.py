@@ -26,6 +26,7 @@ from .ilp_cleaner import (
     witness_nominated,
 )
 from .io import atomic_save_npz, atomic_write_json, load_shard, sha256_file, unpack_syndromes, verify_manifest
+from .pss import MaskPlan, TStratifiedDemSampler
 from .regmix import design_candidates, fit_gaussian_kernel, select_regmix_quota
 from .stratified import (
     ConditionalBernoulli,
@@ -74,6 +75,8 @@ __all__ = [
     "AdaptedCNN",
     "build_decoder",
     "count_parameters",
+    "MaskPlan",
+    "TStratifiedDemSampler",
     "design_candidates",
     "fit_gaussian_kernel",
     "select_regmix_quota",
