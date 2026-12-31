@@ -20,7 +20,7 @@ dependencies = [
   "scipy>=1.11",
   "stim>=1.13",
   "pymatching>=2.1",
-  "ldpc>=2.2",
+  "ldpc>=2.2,<3",
   "highspy>=1.10",
 ]
 
